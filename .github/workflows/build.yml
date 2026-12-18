@@ -47,4 +47,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Javilla-Calculator-APK
-          path: bin/*.apk
+          path: bin/*.apk 
+          
