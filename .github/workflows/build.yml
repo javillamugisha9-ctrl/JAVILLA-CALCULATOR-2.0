@@ -38,17 +38,20 @@ jobs:
           pip install --upgrade pip setuptools wheel
           pip install buildozer cython==0.29.36
 
-      - name: Accept Android SDK Licenses and Install Build Tools
+      - name: Accept Android SDK Licenses
         run: |
           yes | sdkmanager --licenses || true
-          sdkmanager "build-tools;30.0.2" || true
 
       - name: Build Android APK
+        env:
+          ANDROID_ACCEPT_LICENSE: "y"
         run: |
-          yes | buildozer -v android debug
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Javilla-Calculator-APK
           path: bin/*.apk
+
+         
