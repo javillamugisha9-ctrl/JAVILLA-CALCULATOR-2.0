@@ -36,7 +36,13 @@ jobs:
 
       - name: Install Buildozer
         run: |
+         
           pip install --upgrade pip setuptools wheel
+                - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses || true
+          yes | sdkmanager "build-tools;30.0.2" || true
+
           pip install buildozer cython==0.29.36
 
       - name: Build Android APK
